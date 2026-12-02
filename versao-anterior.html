@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriRoute · Versão anterior</title>
+<meta name="description" content="Refeições saudáveis e personalizadas, feitas em Aveiro e entregues na tua rotina. Apoia a campanha de crowdfunding da NutriRoute na PPL.">
+<link rel="icon" href="assets/logo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F8F5}
+a{color:#16462F}a:hover{color:#2E7D57}
+html{scroll-behavior:smooth}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+
+<div style="font-family: Inter, system-ui, sans-serif; color: #17251D; background: #F6F8F5; min-width: 0">
+
+<header style="background: #16462F; position: sticky; top: 0; z-index: 10">
+<nav aria-label="Principal" style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="#topo" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; color: #FFFFFF; text-decoration: none">NutriRoute</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px">
+<a href="#roadmap" style="color: #D5E6DA; text-decoration: none">Roadmap</a>
+<a href="#recompensas" style="color: #D5E6DA; text-decoration: none">Recompensas</a>
+<a href="#campanhas" style="color: #D5E6DA; text-decoration: none">Pesquisa</a>
+<a href="#investidores" style="color: #D5E6DA; text-decoration: none">Investidores</a>
+<a href="#gestao" style="color: #D5E6DA; text-decoration: none">Gestão</a>
+<a href="#recompensas" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 999px">Apoiar</a>
+</div>
+</nav>
+</header>
+
+<div style="background: #EEF5F0; border-bottom: 1px solid #DCE7DF">
+<div role="group" aria-label="Ver o site numa fase da campanha" style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #16462F">Ver o site na fase:</span>
+<sc-for list="{{fases}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; border: 2px solid #16462F; background: {{f.bg}}; color: {{f.color}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<section id="topo" style="background: #16462F; color: #FFFFFF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; color: #F2B035; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Crowdfunding por recompensa · Aveiro</p>
+<h1 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 56px; line-height: 1.05; font-weight: 700">Comer bem não devia roubar-te tempo.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #D5E6DA; max-width: 560px">Refeições saudáveis e personalizadas, feitas em Aveiro e entregues onde e quando precisas. Apoia o arranque e garante as tuas primeiras refeições a preço de fundador.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
+<sc-if value="{{isPre}}" hint-placeholder-val="{{false}}"><a href="#lista" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 17px">Entrar na lista de espera</a></sc-if>
+<sc-if value="{{isAtiva}}" hint-placeholder-val="{{true}}"><a href="#recompensas" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 17px">Escolher recompensa</a></sc-if>
+<sc-if value="{{isPos}}" hint-placeholder-val="{{false}}"><a href="#roadmap" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 17px">Pré-encomendar</a></sc-if>
+<a href="#roadmap" style="color: #FFFFFF; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 17px; border: 1px solid #5E9277">Ver as 3 fases</a>
+</div>
+</div>
+<sc-if value="{{isPre}}" hint-placeholder-val="{{false}}">
+<div id="lista" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #17251D; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 700; color: #2E7D57; letter-spacing: 0.12em; text-transform: uppercase">Pré-campanha</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #16462F; line-height: 1.15">Lançamento em março de 2027</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Entra na lista de espera: és avisado no dia do lançamento e tens acesso ao Early Bird de 48 h.</p>
+<label for="email-lista" style="font-size: 14px; font-weight: 600">E-mail</label>
+<input id="email-lista" type="email" placeholder="nome@exemplo.pt" style="min-height: 48px; border: 1px solid #9DB8A6; border-radius: 10px; padding: 0 14px; font-size: 16px; font-family: Inter, system-ui, sans-serif">
+<button type="button" style="min-height: 48px; border: none; border-radius: 999px; background: #16462F; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; font-family: Inter, system-ui, sans-serif">Entrar na lista de espera</button>
+<span style="font-size: 13px; color: #4A5C51">[N.º] inscritos · meta: 400 antes do lançamento</span>
+</div>
+</sc-if>
+<sc-if value="{{isAtiva}}" hint-placeholder-val="{{true}}">
+<div style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #17251D; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span style="font-size: 15px; color: #4A5C51">Meta da campanha</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; color: #16462F">12 000 €</span>
+</div>
+<div role="img" aria-label="Progresso: [VALOR ANGARIADO] de 12 000 euros" style="height: 12px; background: #E3ECE6; border-radius: 999px; overflow: hidden">
+<div style="width: {{progress}}%; height: 100%; background: #2E7D57; border-radius: 999px"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; font-weight: 700">[VALOR]</span>
+<span style="font-size: 13px; color: #4A5C51">angariados</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; font-weight: 700">[N.º]</span>
+<span style="font-size: 13px; color: #4A5C51">apoiantes</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 20px; font-weight: 700">30 dias</span>
+<span style="font-size: 13px; color: #4A5C51">de campanha</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A5C51; background: #EEF5F0; padding: 12px 14px; border-radius: 10px">Modelo tudo-ou-nada na PPL: se a meta não for atingida, recebes o teu dinheiro de volta.</p>
+</div>
+</sc-if>
+<sc-if value="{{isPos}}" hint-placeholder-val="{{false}}">
+<div style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #17251D; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 13px; font-weight: 700; color: #2E7D57; letter-spacing: 0.12em; text-transform: uppercase">Pós-campanha · Campanha concluída</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #16462F; line-height: 1.15">[VALOR] angariados por [N.º] apoiantes</span>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5; color: #3B4A41">
+<span><b>Abr–Mai:</b> compra do equipamento</span>
+<span><b>Jun–Jul:</b> app e licenciamento da cozinha</span>
+<span><b>Set 2027:</b> vouchers ativos na app</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #4A5C51; background: #EEF5F0; padding: 12px 14px; border-radius: 10px">Perdeste a campanha? Pré-encomenda as tuas refeições e recebe-as junto com as dos apoiantes.</p>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section id="como-funciona" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Como funciona</p>
+<h2 style="margin: 0 0 16px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Made for your routine.</h2>
+<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #3B4A41; max-width: 720px">Entre aulas, treinos e trabalho, a escolha costuma ser entre comer rápido ou comer bem. Somos cinco estudantes da Universidade de Aveiro e criámos a NutriRoute para acabar com essa escolha.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 1px solid #DCE7DF">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F2B035; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16462F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M9 7h6M9 11h6M9 15h3"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; color: #16462F">1. Responde ao questionário</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Na app, indicas objetivos, gostos e restrições. O motor de recomendação sugere o teu plano.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 1px solid #DCE7DF">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F2B035; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16462F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; color: #16462F">2. Escolhe plano e janela</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Almoço, jantar ou os dois; menu do dia ou personalizado. Tu escolhes o local e a janela de entrega.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 1px solid #DCE7DF">
+<div style="width: 48px; height: 48px; border-radius: 50%; background: #F2B035; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16462F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg></div>
+<h3 style="margin: 0; font-size: 20px; color: #16462F">3. Recebe e come bem</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Refeições preparadas na nossa cozinha, com ingredientes locais e menus validados por nutricionistas.</p>
+</div>
+</div>
+</section>
+
+<section id="roadmap" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Roadmap</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">A campanha em três fases</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Em cada fase mostramos o que a equipa faz, o que o site apresenta e o que acontece ao dinheiro. Se a meta não for atingida, o dinheiro volta aos apoiantes e a fase 3 não arranca.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div style="flex: 1 1 320px; min-width: 0; background: {{hl.pre.bg}}; border: 2px solid {{hl.pre.border}}; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 12px; border-radius: 999px">Fase 1</span><span style="font-size: 13px; font-weight: 700; color: #2E7D57">{{hl.pre.note}}</span></div>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; color: #16462F">Pré-campanha</h3>
+<span style="font-size: 14px; color: #4A5C51">Jan–Fev 2027 · 8 semanas</span>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que fazemos</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Página e vídeo na PPL</li><li style="margin: 0 0 6px">Lista de espera (meta: 400 inscritos)</li><li style="margin: 0 0 6px">Acordos com ginásios e associações académicas</li><li style="margin: 0 0 6px">Degustações no campus</li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que o site mostra</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Data de lançamento e formulário da lista de espera</li><li style="margin: 0 0 6px">Recompensas em pré-visualização</li><li style="margin: 0 0 6px">Roadmap e uso dos fundos</li></ul></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">0 € angariados</li><li style="margin: 0 0 6px">Degustações e vídeo adiantados pela equipa e reembolsados pelo orçamento de marketing</li></ul></div>
+<button type="button" onClick="{{hl.pre.pick}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #16462F; background: #FFFFFF; color: #16462F; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ver o site nesta fase</button>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: {{hl.ativa.bg}}; border: 2px solid {{hl.ativa.border}}; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 12px; border-radius: 999px">Fase 2</span><span style="font-size: 13px; font-weight: 700; color: #2E7D57">{{hl.ativa.note}}</span></div>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; color: #16462F">Campanha ativa</h3>
+<span style="font-size: 14px; color: #4A5C51">Março 2027 · 30 dias</span>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que fazemos</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Evento de lançamento e Early Bird de 48 h</li><li style="margin: 0 0 6px">Conteúdo semanal e desafio “7 dias”</li><li style="margin: 0 0 6px">Dashboard diário e regras de alerta</li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que o site mostra</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Barra de progresso, apoiantes e dias restantes</li><li style="margin: 0 0 6px">Recompensas com botão para apoiar na PPL</li><li style="margin: 0 0 6px">Calculadora “O caminho do teu apoio”</li><li style="margin: 0 0 6px">Metas extra quando chegamos a 100%</li></ul></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Angariação na PPL, tudo-ou-nada</li><li style="margin: 0 0 6px">Plano: 30% em 72 h, 100% no dia 30</li></ul></div>
+<button type="button" onClick="{{hl.ativa.pick}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #16462F; background: #FFFFFF; color: #16462F; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ver o site nesta fase</button>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: {{hl.pos.bg}}; border: 2px solid {{hl.pos.border}}; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 12px; border-radius: 999px">Fase 3</span><span style="font-size: 13px; font-weight: 700; color: #2E7D57">{{hl.pos.note}}</span></div>
+<h3 style="margin: 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; color: #16462F">Pós-campanha</h3>
+<span style="font-size: 14px; color: #4A5C51">Abr–Set 2027</span>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que fazemos</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Receber os fundos da PPL</li><li style="margin: 0 0 6px">Comprar equipamento, licenciar a cozinha, lançar a app</li><li style="margin: 0 0 6px">Entregar as recompensas</li></ul></div>
+<div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que o site mostra</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Resultado final da campanha</li><li style="margin: 0 0 6px">Pré-encomenda para quem perdeu a campanha</li><li style="margin: 0 0 6px">Atualizações quinzenais com fotos</li><li style="margin: 0 0 6px">Data de ativação dos vouchers</li></ul></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Abr–Mai: equipamento, 4 800 €</li><li style="margin: 0 0 6px">Jun–Jul: app e website, 2 900 €</li><li style="margin: 0 0 6px">Set: refeições-recompensa, 2 300 €</li><li style="margin: 0 0 6px">Marketing, 893 €: reembolso da fase 1 e lançamento</li><li style="margin: 0 0 6px">Comissões, 1 107 €: retidas pela PPL no fecho</li></ul></div>
+<button type="button" onClick="{{hl.pos.pick}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #16462F; background: #FFFFFF; color: #16462F; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ver o site nesta fase</button>
+</div>
+</div>
+</section>
+
+<section id="recompensas" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Recompensas</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Apoia e recebe refeições em troca</h2>
+<p style="margin: 0 0 36px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 720px">As refeições chegam como vouchers na app, ativáveis no 1.º mês após o arranque e válidos durante 3 meses.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px">
+<sc-for list="{{rewards}}" as="r" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; border: 2px solid {{r.border}}">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #2E7D57; text-transform: uppercase; letter-spacing: 0.08em">{{r.segmento}}</span>
+<sc-if value="{{r.hasBadge}}" hint-placeholder-val="{{false}}">
+<span style="font-size: 12px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 10px; border-radius: 999px; white-space: nowrap">{{r.badge}}</span>
+</sc-if>
+</div>
+<h3 style="margin: 0; font-size: 22px; color: #16462F">{{r.nome}}</h3>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 36px; font-weight: 700; color: #17251D">{{r.valor}}</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41; flex-grow: 1">{{r.recompensa}}</p>
+<span style="font-size: 13px; color: #4A5C51">{{r.limite}}</span>
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="min-height: 48px; border-radius: 999px; border: none; cursor: pointer; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; background: {{r.btnBg}}; color: {{r.btnColor}}">{{r.btnLabel}}</button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasSelection}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 28px; background: #16462F; color: #FFFFFF; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-size: 17px">Escolheste <strong>{{selectedName}}</strong> por <strong>{{selectedValue}}</strong>.</span>
+<a href="[LINK DA CAMPANHA NA PPL]" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 999px">Continuar na PPL</a>
+</div>
+</sc-if>
+</section>
+
+<section id="fundos" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Uso dos fundos</p>
+<h2 style="margin: 0 0 28px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Para onde vão os 12 000 €</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Equipamento de frio, embalagem e higienização</span><strong>4 800 €</strong></div>
+<div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 40%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>App e website</span><strong>2 900 €</strong></div>
+<div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 24.2%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Ingredientes e produção das recompensas</span><strong>2 300 €</strong></div>
+<div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 19.2%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Marketing de lançamento</span><strong>893 €</strong></div>
+<div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 7.4%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Comissões da PPL (sucesso e pagamentos, IVA incl.)</span><strong>1 107 €</strong></div>
+<div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 9.2%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; justify-content: flex-end">
+<h3 style="margin: 0; font-size: 22px; color: #16462F">Metas extra</h3>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700; color: #E35A2B">15 000 €</span>
+<span style="font-size: 16px; line-height: 1.5; color: #3B4A41">Plano Família disponível logo no lançamento.</span>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 700; color: #E35A2B">18 000 €</span>
+<span style="font-size: 16px; line-height: 1.5; color: #3B4A41">Pontos de recolha em 3 ginásios e empresas de Aveiro e embalagens 100% reutilizáveis.</span>
+</div>
+</div>
+</section>
+
+<section id="caminho" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">O caminho do teu apoio</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Vê para onde vai cada euro</h2>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Escolhe um valor ou uma recompensa acima. Dividimos o teu apoio pelas mesmas áreas que os 12 000 € da meta.</p>
+<div role="group" aria-label="Valor do apoio" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px">
+<sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; border: 2px solid #16462F; background: {{p.bg}}; color: {{p.color}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 240px; min-width: 0; background: #16462F; color: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 8px">
+<span style="font-size: 14px; color: #D5E6DA">O teu apoio</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 56px; font-weight: 700; line-height: 1">{{amountLabel}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #D5E6DA">{{amountNote}}</span>
+</div>
+<div aria-hidden="true" style="flex: 0 0 auto; display: flex; align-items: center; color: #2E7D57"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+<div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="5">
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<span style="font-size: 16px; font-weight: 700; color: #16462F">{{a.nome}}</span>
+<span style="font-size: 16px"><b>{{a.valor}}</b> <span style="color: #4A5C51">· {{a.pct}}</span></span>
+</div>
+<div style="height: 12px; background: #E3ECE6; border-radius: 999px"><div style="width: {{a.w}}%; height: 100%; background: {{a.cor}}; border-radius: 999px"></div></div>
+<span style="font-size: 14px; line-height: 1.5; color: #3B4A41">{{a.desc}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5; color: #4A5C51">Crowdfunding por recompensa: quem apoia recebe refeições, não uma participação na empresa. Se a meta não for atingida, o valor é devolvido.</p>
+</section>
+
+<section id="campanhas" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Pesquisa · Cinco campanhas analisadas</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">O que aprendemos com quem já tentou</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Quatro campanhas de crowdfunding por recompensa na área da comida: duas resultaram e duas falharam, em Portugal e nos EUA. Percentagem da meta atingida:</p>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px"><span><b>Kitchen Dates</b> · cozinha zero-waste · PPL, 2019</span><span><b>121%</b> · 12 086 € de 10 000 € · Financiada</span></div>
+<div style="position: relative; height: 18px; background: #E3ECE6; border-radius: 999px"><div style="width: 86.4%; height: 100%; background: #16462F; border-radius: 999px"></div><div style="position: absolute; left: 71.4%; top: -6px; width: 2px; height: 30px; background: #17251D"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px"><span><b>Just Eat Clean</b> · meal prep · Kickstarter</span><span><b>106%</b> · $21 146 de $20 000 · Financiada</span></div>
+<div style="position: relative; height: 18px; background: #E3ECE6; border-radius: 999px"><div style="width: 75.7%; height: 100%; background: #16462F; border-radius: 999px"></div><div style="position: absolute; left: 71.4%; top: -6px; width: 2px; height: 30px; background: #17251D"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px"><span><b>Fit Chef Catering</b> · meal prep local · Kickstarter</span><span><b>44%</b> · $2 211 de $5 000 · Não financiada</span></div>
+<div style="position: relative; height: 18px; background: #E3ECE6; border-radius: 999px"><div style="width: 31.4%; height: 100%; background: #C2410C; border-radius: 999px"></div><div style="position: absolute; left: 71.4%; top: -6px; width: 2px; height: 30px; background: #17251D"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 15px"><span><b>Faz Figura</b> · restaurante em Lisboa · PPL, 2026</span><span><b>8%</b> · 4 835 € de 60 000 € · Não financiada</span></div>
+<div style="position: relative; height: 18px; background: #E3ECE6; border-radius: 999px"><div style="width: 5.8%; height: 100%; background: #C2410C; border-radius: 999px"></div><div style="position: absolute; left: 71.4%; top: -6px; width: 2px; height: 30px; background: #17251D"></div></div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5C51">A linha vertical marca 100% da meta. Fontes: <a href="https://ppl.pt/en/kitchen-dates">PPL · Kitchen Dates</a> · <a href="https://ppl.pt/en/FazFigura">PPL · Faz Figura</a> · <a href="https://www.kicktraq.com/projects/468854974/its-all-about-just-eating-clean/">Kicktraq · Just Eat Clean</a> · <a href="https://www.kicktraq.com/projects/1773423183/fit-chef-catering-bringing-healthy-catering-to-mis/">Kicktraq · Fit Chef Catering</a></p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 24px">
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; color: #16462F">Meta realista</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">A Faz Figura pediu 60 000 € e ficou nos 8%. Pedimos 12 000 €, perto do que a Kitchen Dates angariou na PPL.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; color: #16462F">Arranque forte</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">A Just Eat Clean chegou a 100% em 27 h; a Kitchen Dates passou 20% logo após o evento de lançamento. Queremos 30% em 72 h.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; color: #16462F">A recompensa é o produto</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">As quatro eram por recompensa. A Faz Figura só recompensava a partir de 250 €; a Kitchen Dates começava nos 10 €. As nossas começam nos 5 € e são refeições.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; color: #16462F">Comunidade antes da campanha</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">A Fit Chef Catering ficou nos 25 apoiantes. Nós chegamos com lista de espera, associações académicas e ginásios.</p>
+</div>
+</div>
+</section>
+
+<section id="plataformas" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Plataformas utilizadas</p>
+<h2 style="margin: 0 0 28px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">PPL para angariar, cinco canais para divulgar</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px">
+<table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 480px">
+<thead><tr style="background: #16462F; color: #FFFFFF"><th style="text-align: left; padding: 14px 16px">Plataforma</th><th style="text-align: left; padding: 14px 16px">Público</th><th style="text-align: left; padding: 14px 16px">Modelo</th><th style="text-align: left; padding: 14px 16px">Decisão</th></tr></thead>
+<tbody>
+<tr style="background: #EEF5F0"><td style="padding: 14px 16px; font-weight: 700">PPL</td><td style="padding: 14px 16px">Portugal, pagamento por Multibanco</td><td style="padding: 14px 16px">Tudo-ou-nada</td><td style="padding: 14px 16px; font-weight: 700; color: #16462F">Escolhida</td></tr>
+<tr><td style="padding: 14px 16px; font-weight: 700; border-top: 1px solid #DCE7DF">Kickstarter</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Internacional</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Tudo-ou-nada</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Não: o público é local</td></tr>
+<tr><td style="padding: 14px 16px; font-weight: 700; border-top: 1px solid #DCE7DF">Indiegogo</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Internacional</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Fixo ou flexível</td><td style="padding: 14px 16px; border-top: 1px solid #DCE7DF">Não: pouca visibilidade em Portugal</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">A PPL recomenda pagamento por Multibanco e aceita PayPal para pagamentos internacionais: o que estudantes e famílias já usam.</p>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h3 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Este site</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Recompensas, plano e transparência.</p></div>
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h3 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Instagram e TikTok</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Bastidores e desafio “7 dias”.</p></div>
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h3 style="margin: 0 0 6px; font-size: 16px; color: #16462F">WhatsApp e e-mail</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Lista de espera e lembretes.</p></div>
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h3 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Campus e ginásios</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Degustações e códigos de parceiro.</p></div>
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px; grid-column: span 2"><h3 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Imprensa local e da UA</h3><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Jornal universitário e rádio local na semana de lançamento.</p></div>
+</div>
+</div>
+</section>
+
+<section id="investidores" style="background: #16462F; color: #FFFFFF; margin-top: 40px">
+<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px">
+<p style="margin: 0 0 8px; color: #F2B035; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">KPIs para investidores</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #FFFFFF">A campanha é a nossa prova de procura</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #D5E6DA; max-width: 760px">Cada apoio é uma pré-compra de refeições. Estes oito números mostram a um investidor se há mercado, quanto custa conquistar um cliente e quanta receita já está garantida.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Montante angariado</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 12 000 €</span><span style="font-size: 13px; color: #F2B035">Valida a meta mínima</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoiantes</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 300</span><span style="font-size: 13px; color: #F2B035">Tamanho da base inicial</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoio médio</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≈ 40 €</span><span style="font-size: 13px; color: #F2B035">Disposição a pagar</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">% da meta em 72 h</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 30%</span><span style="font-size: 13px; color: #F2B035">Força da comunidade</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Lista de espera → apoio</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 20%</span><span style="font-size: 13px; color: #F2B035">Taxa de conversão</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Custo por apoiante</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≤ 3 €</span><span style="font-size: 13px; color: #F2B035">893 € de marketing ÷ 300</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Refeições pré-vendidas</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 1 200</span><span style="font-size: 13px; color: #F2B035">Receita garantida no arranque</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoiantes → subscritores</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 30%</span><span style="font-size: 13px; color: #F2B035">Retenção 3 meses após o arranque</span></div>
+</div>
+<div style="margin-top: 32px; background: #FFFFFF; color: #17251D; border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 22px; color: #16462F">Plano de angariação</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Percentagem da meta que queremos ter em cada momento. Arranque forte, meio mais lento e um pico na última semana, como nas campanhas que analisámos.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41"><b>Alerta:</b> abaixo de 30% às 72 h ou de 58% no fim da semana 2, ativamos o plano B (ver Gestão).</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0">
+<svg role="img" aria-label="Plano de angariação acumulada: 30% da meta às 72 horas, 45% no fim da semana 1, 58% na semana 2, 70% na semana 3 e 100% na semana 4" viewBox="0 0 620 300" style="width: 100%; height: auto; display: block">
+<line x1="40" y1="260" x2="600" y2="260" stroke="#9DB8A6" stroke-width="2"></line>
+<line x1="40" y1="60" x2="600" y2="60" stroke="#16462F" stroke-width="2" stroke-dasharray="6 6"></line>
+<text x="44" y="50" font-family="Inter, Arial" font-size="14" fill="#16462F" font-weight="700">Meta 12 000 €</text>
+<polyline points="40,260 98,200 175,170 310,144 445,120 580,60" fill="none" stroke="#2E7D57" stroke-width="4" stroke-linejoin="round"></polyline>
+<circle cx="98" cy="200" r="7" fill="#F2B035"></circle><text x="108" y="222" font-family="Inter, Arial" font-size="14" fill="#17251D">72 h · 30%</text>
+<circle cx="175" cy="170" r="6" fill="#2E7D57"></circle><text x="175" y="160" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#17251D">45%</text>
+<circle cx="310" cy="144" r="6" fill="#2E7D57"></circle><text x="310" y="134" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#17251D">58%</text>
+<circle cx="445" cy="120" r="6" fill="#2E7D57"></circle><text x="445" y="110" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#17251D">70%</text>
+<circle cx="580" cy="60" r="7" fill="#F2B035"></circle><text x="570" y="88" text-anchor="end" font-family="Inter, Arial" font-size="14" fill="#17251D" font-weight="700">100%</text>
+<text x="40" y="284" font-family="Inter, Arial" font-size="14" fill="#3B4A41">Dia 1</text>
+<text x="175" y="284" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#3B4A41">Sem. 1</text>
+<text x="310" y="284" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#3B4A41">Sem. 2</text>
+<text x="445" y="284" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#3B4A41">Sem. 3</text>
+<text x="580" y="284" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#3B4A41">Sem. 4</text>
+</svg>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gestao" style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 40px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Gestão da campanha</p>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Quem faz o quê e como decidimos</h2>
+<p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Cinco responsáveis, um dashboard semanal e regras de alerta definidas antes do lançamento.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F2B035; color: #16462F; display: flex; align-items: center; justify-content: center; font-weight: 700">PS</div><span style="font-weight: 700">Pedro Silva</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Coordenação da campanha e site</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F2B035; color: #16462F; display: flex; align-items: center; justify-content: center; font-weight: 700">LS</div><span style="font-weight: 700">Luís Silva</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Conteúdos, vídeo e redes sociais</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F2B035; color: #16462F; display: flex; align-items: center; justify-content: center; font-weight: 700">SO</div><span style="font-weight: 700">Samuel Oliveira</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Parcerias com ginásios e empresas</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F2B035; color: #16462F; display: flex; align-items: center; justify-content: center; font-weight: 700">RM</div><span style="font-weight: 700">Rafael Morgado</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Comunidade académica e eventos</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: #F2B035; color: #16462F; display: flex; align-items: center; justify-content: center; font-weight: 700">NC</div><span style="font-weight: 700">Niogia Carlos</span><span style="font-size: 14px; line-height: 1.5; color: #3B4A41">Dados, KPIs e apoio aos apoiantes</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px">
+<div style="flex: 1 1 340px; min-width: 0; background: #E3ECE6; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px; color: #16462F">Ritmo de gestão</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b>Diário</b> (durante a campanha): reunião de 15 min com o montante, os apoiantes e os canais do dia.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b>Semanal</b>: dashboard com os 8 KPIs, comparados com o plano de angariação.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b>Quinzenal</b> (depois da campanha): atualização pública aos apoiantes até à entrega.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-size: 20px; color: #16462F">Regras de alerta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #C2410C">Abaixo de 30% às 72 h:</b> contacto direto a toda a lista de espera e degustações extra no campus.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #C2410C">Abaixo de 58% na semana 2:</b> reforço de anúncios e pedido aos parceiros para divulgarem.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #16462F">100% atingido:</b> anunciar a meta extra de 15 000 € no mesmo dia.</p>
+</div>
+</div>
+<p style="margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: #16462F">Parceiros envolvidos</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="background: #E3ECE6; color: #16462F; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500">Ginásios e personal trainers</span>
+<span style="background: #E3ECE6; color: #16462F; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500">Associações académicas da UA</span>
+<span style="background: #E3ECE6; color: #16462F; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500">Nutricionistas</span>
+<span style="background: #E3ECE6; color: #16462F; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500">Fornecedores locais de Aveiro</span>
+<span style="background: #E3ECE6; color: #16462F; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 500">Empresas parceiras</span>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 80px">
+<p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Perguntas frequentes</p>
+<h2 style="margin: 0 0 28px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Antes de apoiares</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px">
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #16462F">E se a meta não for atingida?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">A campanha é tudo-ou-nada: o valor é devolvido a todos os apoiantes.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px">
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #16462F">Quando recebo as refeições?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Os vouchers ativam-se no 1.º mês após o arranque e valem 3 meses.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px">
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #16462F">Onde entregam?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Em Aveiro, no local e janela que escolheres, ou num ponto de recolha em ginásios e empresas parceiras.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px">
+<h3 style="margin: 0 0 8px; font-size: 18px; color: #16462F">Posso adaptar o menu?</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3B4A41">Sim. O menu personalizado segue o teu objetivo e restrições, definidos no questionário da app.</p>
+</div>
+</div>
+</section>
+
+<footer style="background: #16462F; color: #D5E6DA">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 30px; font-weight: 700; color: #FFFFFF">NutriRoute</span>
+<span style="font-size: 15px">Made for your routine. · Aveiro</span>
+</div>
+<a href="#recompensas" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 999px; font-size: 17px">Apoiar a campanha</a>
+</div>
+</footer>
+
+</div>
+</template>
+
+<script>
+(function(){
+  var root = document.getElementById('app');
+  var tpl = document.getElementById('dc-template');
+  function lookup(path, scope){
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    var parts = path.split('.'); var v = scope;
+    for (var i = 0; i < parts.length; i++){ if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  var whole = /^\s*\{\{([^}]+)\}\}\s*$/;
+  function interp(str, scope){ return str.replace(/\{\{([^}]+)\}\}/g, function(_, p){ var v = lookup(p, scope); return v == null ? '' : String(v); }); }
+  function proc(node, scope){
+    if (node.nodeType === 3){ if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = interp(node.nodeValue, scope); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for'){
+      var list = lookup(whole.exec(node.getAttribute('list'))[1], scope) || [];
+      var as = node.getAttribute('as'); var frag = document.createDocumentFragment();
+      list.forEach(function(item, idx){
+        var s = Object.create(scope); s[as] = item; s.$index = idx;
+        Array.prototype.forEach.call(node.childNodes, function(c){ var cl = c.cloneNode(true); frag.appendChild(cl); proc(cl, s); });
+      });
+      node.parentNode.replaceChild(frag, node); return;
+    }
+    if (tag === 'sc-if'){
+      var val = lookup(whole.exec(node.getAttribute('value'))[1], scope);
+      var f2 = document.createDocumentFragment();
+      if (val){ var kids = Array.prototype.slice.call(node.childNodes); kids.forEach(function(c){ f2.appendChild(c); }); kids.forEach(function(c){ proc(c, scope); }); }
+      node.parentNode.replaceChild(f2, node); return;
+    }
+    Array.prototype.slice.call(node.attributes).forEach(function(a){
+      if (a.value.indexOf('{{') < 0) return;
+      var m = whole.exec(a.value);
+      if (a.name.indexOf('on') === 0 && m){
+        var fn = lookup(m[1], scope); node.removeAttribute(a.name);
+        if (typeof fn === 'function') node.addEventListener(a.name.slice(2), fn);
+      } else { node.setAttribute(a.name, interp(a.value, scope)); }
+    });
+    Array.prototype.slice.call(node.childNodes).forEach(function(c){ proc(c, scope); });
+  }
+  window.DCLogic = function(props){ this.props = props || {}; this.state = {}; };
+  DCLogic.prototype.setState = function(p){ Object.assign(this.state, p); render(); };
+  DCLogic.prototype.forceUpdate = function(){ render(); };
+  var comp;
+  function render(){
+    var vals = comp.renderVals();
+    var frag = tpl.content.cloneNode(true);
+    var wrap = document.createElement('div'); wrap.appendChild(frag);
+    Array.prototype.slice.call(wrap.childNodes).forEach(function(c){ proc(c, vals); });
+    var oldVideo = root.querySelector('video'), newVideo = wrap.querySelector('video');
+    if (oldVideo && newVideo) newVideo.parentNode.replaceChild(oldVideo, newVideo);
+    root.innerHTML = ''; while (wrap.firstChild) root.appendChild(wrap.firstChild);
+  }
+  window.__startDC = function(Cls, props){ comp = new Cls(props); render(); };
+})();
+</script>
+
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: null, amount: 65, fase: 'ativa' };
+  }
+  renderVals() {
+    var base = [
+      { id: 'apoiante', nome: 'Apoiante', valor: '5 €', num: 5, recompensa: 'O teu nome no Mural dos Fundadores na app e um agradecimento nas redes.', limite: 'Sem limite', segmento: 'Todos', badge: '' },
+      { id: 'prova', nome: 'Prova', valor: '12 €', num: 12, recompensa: '2 refeições do menu do dia para experimentares.', limite: 'Sem limite', segmento: 'Curiosos', badge: '' },
+      { id: 'estudante', nome: 'Semana Estudante', valor: '30 €', num: 30, recompensa: '5 almoços do menu do dia, com entrega no campus.', limite: 'Sem limite', segmento: 'Estudantes', badge: '' },
+      { id: 'ginasio', nome: 'Semana Ginásio', valor: '65 €', num: 65, recompensa: '5 almoços e 5 jantares do menu personalizado, com o teu objetivo definido na app.', limite: 'Sem limite', segmento: 'Desportistas', badge: '' },
+      { id: 'fundador', nome: 'Fundador', valor: '119 €', num: 119, recompensa: '20 almoços (1 mês) e preço da subscrição congelado durante o 1.º ano.', limite: '100 unidades', segmento: 'Profissionais', badge: 'Mais escolhido' },
+      { id: 'familia', nome: 'Família', valor: '149 €', num: 149, recompensa: '5 jantares para 4 pessoas (20 refeições) do plano Família.', limite: '30 unidades', segmento: 'Famílias', badge: '' },
+      { id: 'parceiro', nome: 'Parceiro', valor: '350 €', num: 350, recompensa: 'Logo nas embalagens e na app por 3 meses, ponto de recolha no teu espaço e 30 refeições grátis para membros.', limite: '10 unidades', segmento: 'Ginásios e empresas', badge: '' }
+    ];
+    var picked = this.state.picked;
+    var self = this;
+    var rewards = base.map(function (r) {
+      var on = r.id === picked;
+      return Object.assign({}, r, {
+        hasBadge: r.badge !== '',
+        border: on ? '#2E7D57' : '#DCE7DF',
+        btnBg: on ? '#2E7D57' : '#F2B035',
+        btnColor: on ? '#FFFFFF' : '#16251C',
+        btnLabel: on ? 'Selecionado' : 'Escolher ' + r.valor,
+        pressed: on ? 'true' : 'false',
+        pick: function () { self.setState(on ? { picked: null } : { picked: r.id, amount: r.num }); }
+      });
+    });
+    var sel = base.filter(function (r) { return r.id === picked; })[0];
+    var fase = this.state.fase;
+    var faseDefs = [{ id: 'pre', label: 'Pré-campanha' }, { id: 'ativa', label: 'Campanha ativa' }, { id: 'pos', label: 'Pós-campanha' }];
+    var fases = faseDefs.map(function (f) {
+      var on = f.id === fase;
+      return { label: f.label, pressed: on ? 'true' : 'false', bg: on ? '#16462F' : '#FFFFFF', color: on ? '#FFFFFF' : '#16462F', pick: function () { self.setState({ fase: f.id }); } };
+    });
+    var hl = {};
+    faseDefs.forEach(function (f) {
+      var on = f.id === fase;
+      hl[f.id] = { bg: on ? '#E3ECE6' : '#FFFFFF', border: on ? '#16462F' : '#DCE7DF', note: on ? 'A ver no site' : '', pick: function () { self.setState({ fase: f.id }); } };
+    });
+    var amount = this.state.amount;
+    var fmt = function (x) { var r = Math.round(x * 100) / 100; return (r % 1 === 0 ? String(r) : r.toFixed(2).replace('.', ',')) + ' €'; };
+    var defs = [
+      { nome: 'Equipamento de frio, embalagem e higienização', p: 0.40, cor: '#16462F', desc: 'Arcas e câmara de frio, seladora e embalagens para a cozinha em Aveiro.' },
+      { nome: 'App e website', p: 2900 / 12000, cor: '#16462F', desc: 'Questionário, planos personalizados e pagamentos por MB WAY ou cartão.' },
+      { nome: 'Refeições-recompensa', p: 2300 / 12000, cor: '#2E7D57', desc: 'Ingredientes de fornecedores locais e produção das refeições dos apoiantes.' },
+      { nome: 'Marketing de lançamento', p: 893 / 12000, cor: '#2E7D57', desc: 'Degustações no campus e em ginásios, vídeo e anúncios.' },
+      { nome: 'Comissões da PPL', p: 1107 / 12000, cor: '#6FAF8A', desc: 'Comissões de sucesso e pagamentos da PPL, IVA incluído.' }
+    ];
+    var areas = defs.map(function (d) { return { nome: d.nome, valor: fmt(amount * d.p), pct: (Math.round(d.p * 1000) / 10).toString().replace('.', ',') + '%', w: Math.round(d.p / 0.40 * 100), cor: d.cor, desc: d.desc }; });
+    var presets = [12, 30, 65, 119, 350].map(function (v) {
+      var on = v === amount;
+      return { label: v + ' €', pressed: on ? 'true' : 'false', bg: on ? '#16462F' : '#FFFFFF', color: on ? '#FFFFFF' : '#16462F', pick: function () { self.setState({ amount: v }); } };
+    });
+    var match = base.filter(function (r) { return r.num === amount; })[0];
+    var amountNote = match ? 'Recompensa ' + match.nome + ': ' + match.recompensa : 'Valor livre, sem recompensa associada.';
+    return {
+      fases: fases,
+      hl: hl,
+      isPre: fase === 'pre',
+      isAtiva: fase === 'ativa',
+      isPos: fase === 'pos',
+      amountLabel: fmt(amount),
+      amountNote: amountNote,
+      areas: areas,
+      presets: presets,
+      progress: this.props.progress ?? 0,
+      rewards: rewards,
+      hasSelection: !!sel,
+      selectedName: sel ? sel.nome : '',
+      selectedValue: sel ? sel.valor : ''
+    };
+  }
+}
+
+window.__startDC(Component, {"progress": 0});
+</script>
+</body>
+</html>
