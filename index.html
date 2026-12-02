@@ -13,6 +13,17 @@
 body{margin:0;background:#F6F8F5}
 a{color:#16462F}a:hover{color:#2E7D57}
 html{scroll-behavior:smooth}
+@media (max-width: 640px){
+.nr-navlink{display:none !important}
+.nr-logo{height:48px !important}
+.nr-fase-label{display:none}
+.nr-fases{flex-wrap:nowrap !important;gap:6px !important;padding:8px 12px !important}
+.nr-fases button{flex:1 1 0;min-width:0;padding:0 6px !important;font-size:13px !important;white-space:nowrap}
+.nr-chart{overflow-x:auto}
+.nr-chart svg{min-width:520px}
+.nr-chart text{font-size:18px}
+.nr-only-mobile{display:block !important}
+}
 </style>
 
 </head>
@@ -24,20 +35,20 @@ html{scroll-behavior:smooth}
 
 <header style="background: #FFFFFF; border-bottom: 1px solid #DCE7DF; position: sticky; top: 0; z-index: 10">
 <nav aria-label="Principal" style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<a href="#topo" aria-label="NutriRoute, início" style="display: flex; align-items: center; text-decoration: none"><img src="assets/logo.png" alt="NutriRoute — Made for your routine." style="height: 64px; width: auto; display: block"></a>
+<a href="#topo" aria-label="NutriRoute, início" style="display: flex; align-items: center; text-decoration: none"><img src="assets/logo.png" class="nr-logo" alt="NutriRoute — Made for your routine." style="height: 64px; width: auto; display: block"></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px">
-<a href="#roadmap" style="color: #16462F; font-weight: 600; text-decoration: none">Roadmap</a>
-<a href="#recompensas" style="color: #16462F; font-weight: 600; text-decoration: none">Recompensas</a>
-<a href="#investidores" style="color: #16462F; font-weight: 600; text-decoration: none">Investidores</a>
-<a href="#gestao" style="color: #16462F; font-weight: 600; text-decoration: none">Gestão</a>
+<a class="nr-navlink" href="#roadmap" style="color: #16462F; font-weight: 600; text-decoration: none; padding: 12px 0">Roadmap</a>
+<a class="nr-navlink" href="#recompensas" style="color: #16462F; font-weight: 600; text-decoration: none; padding: 12px 0">Recompensas</a>
+<a class="nr-navlink" href="#investidores" style="color: #16462F; font-weight: 600; text-decoration: none; padding: 12px 0">Investidores</a>
+<a class="nr-navlink" href="#gestao" style="color: #16462F; font-weight: 600; text-decoration: none; padding: 12px 0">Gestão</a>
 <a href="#recompensas" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 999px">Apoiar</a>
 </div>
 </nav>
 </header>
 
 <div style="background: #EEF5F0; border-bottom: 1px solid #DCE7DF">
-<div role="group" aria-label="Ver o site numa fase da campanha" style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<span style="font-size: 14px; font-weight: 600; color: #16462F">Ver o site na fase:</span>
+<div class="nr-fases" role="group" aria-label="Ver o site numa fase da campanha" style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span class="nr-fase-label" style="font-size: 14px; font-weight: 600; color: #16462F">Ver o site na fase:</span>
 <sc-for list="{{fases}}" as="f" hint-placeholder-count="3">
 <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; border: 2px solid #16462F; background: {{f.bg}}; color: {{f.color}}">{{f.label}}</button>
 </sc-for>
@@ -72,7 +83,7 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; color: #17251D; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
 <span style="font-size: 15px; color: #4A5C51">Meta da campanha</span>
-<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; color: #16462F">8 000 u.m.</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; font-weight: 700; color: #16462F">8 000 u.m.</span>
 </div>
 <div role="img" aria-label="Progresso: [VALOR ANGARIADO] de 8 000 unidades monetárias" style="height: 12px; background: #E3ECE6; border-radius: 999px; overflow: hidden">
 <div style="width: {{progress}}%; height: 100%; background: #2E7D57; border-radius: 999px"></div>
@@ -166,7 +177,7 @@ html{scroll-behavior:smooth}
 <span style="font-size: 14px; color: #4A5C51">Mês 1</span>
 <div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que fazemos</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Captação de contactos na landing page</li><li style="margin: 0 0 6px">Parcerias com 3–5 ginásios e associações académicas</li><li style="margin: 0 0 6px">Gravação do vídeo</li></ul></div>
 <div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que o site mostra</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Data de lançamento e lista de espera</li><li style="margin: 0 0 6px">Packs em pré-visualização</li><li style="margin: 0 0 6px">Roadmap e destino dos fundos</li></ul></div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">0 u.m. angariados</li><li style="margin: 0 0 6px">Degustações e vídeo adiantados pela equipa</li></ul></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">0 u.m. angariados</li><li style="margin: 0 0 6px">Degustações e vídeo adiantados pela equipa</li></ul></div>
 <button type="button" onClick="{{hl.pre.pick}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #16462F; background: #FFFFFF; color: #16462F; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ver o site nesta fase</button>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; background: {{hl.ativa.bg}}; border: 2px solid {{hl.ativa.border}}; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
@@ -184,7 +195,7 @@ html{scroll-behavior:smooth}
 <span style="font-size: 14px; color: #4A5C51">Mês 3 e Mês 4</span>
 <div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que fazemos</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Mês 3: equipamento de frio, testes de receitas com nutricionistas, questionário de preferências aos apoiantes</li><li style="margin: 0 0 6px">Mês 4: entregas por vagas semanais (fase piloto Aveiro) e recolha de NPS</li></ul></div>
 <div><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">O que o site mostra</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Resultado final da campanha</li><li style="margin: 0 0 6px">Pré-encomenda para quem perdeu a campanha</li><li style="margin: 0 0 6px">Updates semanais com fotos</li></ul></div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Mês 3: cozinha e cadeia de frio, 3 200 u.m.</li><li style="margin: 0 0 6px">Mês 3: tecnologia e app, 2 400 u.m.</li><li style="margin: 0 0 6px">Mês 4: produção piloto e embalagens, 1 600 u.m.</li><li style="margin: 0 0 6px">No fecho: comissões PPL (738 u.m.) e logística, 800 u.m.</li></ul></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 14px 16px; border: 1px solid #DCE7DF"><p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">O dinheiro</p><ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.5; color: #3B4A41"><li style="margin: 0 0 6px">Mês 3: cozinha e cadeia de frio, 3 200 u.m.</li><li style="margin: 0 0 6px">Mês 3: tecnologia e app, 2 400 u.m.</li><li style="margin: 0 0 6px">Mês 4: produção piloto e embalagens, 1 600 u.m.</li><li style="margin: 0 0 6px">No fecho: comissões PPL (738 u.m.) e logística, 800 u.m.</li></ul></div>
 <button type="button" onClick="{{hl.pos.pick}}" style="min-height: 44px; border-radius: 999px; border: 2px solid #16462F; background: #FFFFFF; color: #16462F; font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Ver o site nesta fase</button>
 </div>
 </div>
@@ -200,7 +211,7 @@ html{scroll-behavior:smooth}
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
 <span style="font-size: 13px; font-weight: 600; color: #2E7D57; text-transform: uppercase; letter-spacing: 0.08em">{{r.segmento}}</span>
 <sc-if value="{{r.hasBadge}}" hint-placeholder-val="{{false}}">
-<span style="font-size: 12px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 10px; border-radius: 999px; white-space: nowrap">{{r.badge}}</span>
+<span style="font-size: 13px; font-weight: 700; background: #F2B035; color: #16251C; padding: 4px 10px; border-radius: 999px; white-space: nowrap">{{r.badge}}</span>
 </sc-if>
 </div>
 <h3 style="margin: 0; font-size: 22px; color: #16462F">{{r.nome}}</h3>
@@ -222,40 +233,40 @@ html{scroll-behavior:smooth}
 <section id="fundos" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Transparência financeira</p>
-<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Para onde vão as 8 000 u.m.</h2>
+<h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Para onde vão as 8 000 u.m.</h2>
 <p style="margin: 0 0 28px; font-size: 16px; line-height: 1.6; color: #3B4A41">Meta para o arranque piloto em Aveiro.</p>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Infraestrutura de cozinha e cadeia de frio</span><strong>3 200 u.m. · 40%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Infraestrutura de cozinha e cadeia de frio</span><strong>3 200 u.m. · 40%</strong></div>
 <div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 40%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Tecnologia e produto digital</span><strong>2 400 u.m. · 30%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Tecnologia e produto digital</span><strong>2 400 u.m. · 30%</strong></div>
 <div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 30%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Produção piloto e embalagens eco-friendly</span><strong>1 600 u.m. · 20%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Produção piloto e embalagens eco-friendly</span><strong>1 600 u.m. · 20%</strong></div>
 <div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 20%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Logística de lançamento e taxas da plataforma</span><strong>800 u.m. · 10%</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>Logística de lançamento e taxas da plataforma</span><strong>800 u.m. · 10%</strong></div>
 <div style="height: 10px; background: #E3ECE6; border-radius: 999px"><div style="width: 10%; height: 100%; background: #16462F; border-radius: 999px"></div></div>
 </div>
 </div>
-<p style="margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: #4A5C51">Os 10% incluem 738 u.m. de comissões da PPL (sucesso e pagamentos, IVA incluído).</p>
+<p style="margin: 20px 0 0; font-size: 14px; line-height: 1.55; color: #4A5C51">Os 10% incluem 738 u.m. de comissões da PPL (sucesso e pagamentos, IVA incluído).</p>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end">
 <h3 style="margin: 0; font-size: 22px; color: #16462F">Metas estendidas</h3>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">125% · 10 000 u.m.</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">125% · 10 000 u.m.</span>
 <span style="font-size: 15px; line-height: 1.5; color: #3B4A41">Snacks proteicos e sumos naturais oferecidos como extra nos packs ativos.</span>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">150% · 12 000 u.m.</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">150% · 12 000 u.m.</span>
 <span style="font-size: 15px; line-height: 1.5; color: #3B4A41">Cacifos térmicos e pontos de recolha em 2 ginásios parceiros e no polo universitário.</span>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">200% · 16 000 u.m.</span>
+<span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 26px; font-weight: 700; color: #E35A2B">200% · 16 000 u.m.</span>
 <span style="font-size: 15px; line-height: 1.5; color: #3B4A41">Entregas alargadas a Ílhavo, Águeda e Albergaria-a-Velha.</span>
 </div>
 </div>
@@ -264,7 +275,7 @@ html{scroll-behavior:smooth}
 <section id="caminho" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 40px">
 <p style="margin: 0 0 8px; color: #2E7D57; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">O caminho do teu apoio</p>
 <h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #16462F">Vê para onde vai cada unidade</h2>
-<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Escolhe um valor ou uma recompensa acima. Dividimos o teu apoio pelas mesmas áreas que as 8 000 u.m. da meta.</p>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #3B4A41; max-width: 760px">Escolhe um valor ou uma recompensa acima. Dividimos o teu apoio pelas mesmas áreas que as 8 000 u.m. da meta.</p>
 <div role="group" aria-label="Valor do apoio" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px">
 <sc-for list="{{presets}}" as="p" hint-placeholder-count="6">
 <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600; border: 2px solid #16462F; background: {{p.bg}}; color: {{p.color}}">{{p.label}}</button>
@@ -324,45 +335,45 @@ html{scroll-behavior:smooth}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">IG</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">Instagram</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Montra e comunidade</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Reels dos bastidores da cozinha, carrosséis “o que vem em cada pack” e Stories com a barra de progresso e a contagem decrescente.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">4 publicações por semana e Stories diários durante a campanha.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Reels dos bastidores da cozinha, carrosséis “o que vem em cada pack” e Stories com a barra de progresso e a contagem decrescente.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">4 publicações por semana e Stories diários durante a campanha.</p>
 <p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: ≥ 800 seguidores antes do lançamento</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">TT</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">TikTok</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Alcance entre estudantes</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Desafio “7 dias à NutriRoute”, vídeos “cozinhar vs. NutriRoute: tempo e custo” e trends com áudios do momento.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">3 vídeos por semana.</p>
-<p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: ≥ 10 000 visualizações no mês da campanha</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Desafio “7 dias à NutriRoute”, vídeos “cozinhar vs. NutriRoute: tempo e custo” e trends com áudios do momento.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">3 vídeos por semana.</p>
+<p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: ≥ 10 000 visualizações no mês da campanha</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">WA</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">WhatsApp</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Conversão rápida</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Canal NutriRoute para a lista de espera e partilha nos grupos dos núcleos de estudantes. Lembretes no lançamento, nas 48 h de Early Bird e nas últimas 72 h.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">No máximo 2 mensagens por semana, para não cansar.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Canal NutriRoute para a lista de espera e partilha nos grupos dos núcleos de estudantes. Lembretes no lançamento, nas 48 h de Early Bird e nas últimas 72 h.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">No máximo 2 mensagens por semana, para não cansar.</p>
 <p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: ≥ 300 membros no canal</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">IN</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">LinkedIn</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Empresas e Pack Empresa</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Publicações da equipa sobre o projeto e mensagens diretas aos RH de empresas de Aveiro, com convite para uma degustação no escritório.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">2 publicações por semana.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Publicações da equipa sobre o projeto e mensagens diretas aos RH de empresas de Aveiro, com convite para uma degustação no escritório.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">2 publicações por semana.</p>
 <p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: ≥ 3 Packs Empresa</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">@</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">E-mail</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Lista de espera e apoiantes</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Sequência de 4 e-mails: teaser (7 dias antes), lançamento (dia 1), update (semana 2) e última chamada (2 dias antes do fim). Depois, updates das entregas.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">4 envios durante a campanha.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Sequência de 4 e-mails: teaser (7 dias antes), lançamento (dia 1), update (semana 2) e última chamada (2 dias antes do fim). Depois, updates das entregas.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">4 envios durante a campanha.</p>
 <p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: Taxa de abertura ≥ 40%</p>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 20px; background: #16462F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex: none">FB</span><div><h3 style="margin: 0; font-size: 18px; color: #16462F">Facebook</h3><p style="margin: 0; font-size: 14px; font-style: italic; color: #4A5C51">Comunidade local de Aveiro</p></div></div>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Partilhas em grupos locais de Aveiro (alojamento estudantil, desporto, pais e famílias) e evento da degustação de lançamento.</p>
-<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">1 a 2 partilhas por semana.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Formatos</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Partilhas em grupos locais de Aveiro (alojamento estudantil, desporto, pais e famílias) e evento da degustação de lançamento.</p>
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #2E7D57">Ritmo</p><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">1 a 2 partilhas por semana.</p>
 <p style="margin: auto 0 0; background: #F2B035; color: #16462F; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700">Meta: partilha em ≥ 5 grupos locais</p>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">Três pilares de conteúdo</p>
 <div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h4 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Bastidores</h4><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">A cozinha, o nutricionista, a equipa e a embalagem com talheres ecológicos.</p></div>
-<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h4 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Educação</h4><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Dicas de organização semanal, macros e receitas rápidas, ligadas ao e-book do apoio de 5 u.m.</p></div>
+<div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h4 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Educação</h4><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Dicas de organização semanal, macros e receitas rápidas, ligadas ao e-book do apoio de 5 u.m.</p></div>
 <div style="background: #E3ECE6; border-radius: 14px; padding: 18px"><h4 style="margin: 0 0 6px; font-size: 16px; color: #16462F">Prova</h4><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3B4A41">Degustações, reações reais de quem provou e o número de apoiantes a crescer.</p></div>
 </div>
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #16462F">Calendário de conteúdos</p>
@@ -382,7 +393,7 @@ html{scroll-behavior:smooth}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #2E7D57">1</span><h3 style="margin: 0; font-size: 18px; color: #16462F">Regra dos 30% no dia 1</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Colegas da UA, ginásios parceiros e empresas locais mobilizados para apoiar nas primeiras horas: a plataforma destaca projetos com tração rápida.</p></div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #2E7D57">2</span><h3 style="margin: 0; font-size: 18px; color: #16462F">Códigos de parceiro</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Um link rastreável por personal trainer, ginásio ou núcleo de estudantes. Quem usa o código ganha 1 refeição extra.</p></div>
-<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #2E7D57">3</span><h3 style="margin: 0; font-size: 18px; color: #16462F">Degustações com QR code</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Mini-doses em ginásios e escritórios de Aveiro, com QR code direto para o Pack Experimentação de 17 u.m.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #2E7D57">3</span><h3 style="margin: 0; font-size: 18px; color: #16462F">Degustações com QR code</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Mini-doses em ginásios e escritórios de Aveiro, com QR code direto para o Pack Experimentação de 17 u.m.</p></div>
 <div style="background: #FFFFFF; border: 1px solid #DCE7DF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700; color: #2E7D57">4</span><h3 style="margin: 0; font-size: 18px; color: #16462F">Updates semanais</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Bastidores da cozinha, testes de receitas com o nutricionista e a equipa: Luís, Samuel, Pedro, Rafael e Niogia.</p></div>
 </div>
 </section>
@@ -393,9 +404,9 @@ html{scroll-behavior:smooth}
 <h2 style="margin: 0 0 12px; font-family: 'Source Serif 4', Georgia, serif; font-size: 40px; line-height: 1.15; color: #FFFFFF">A campanha é a nossa prova de procura</h2>
 <p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #D5E6DA; max-width: 760px">Cada apoio é uma pré-compra de refeições. Estes nove números mostram a um investidor se há mercado, quanto custa conquistar um cliente e quanta receita já está garantida.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
-<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Montante angariado</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 8 000 u.m.</span><span style="font-size: 13px; color: #F2B035">Valida a meta do piloto</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Montante angariado</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 8 000 u.m.</span><span style="font-size: 13px; color: #F2B035">Valida a meta do piloto</span></div>
 <div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoiantes</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 200</span><span style="font-size: 13px; color: #F2B035">Tamanho da base inicial</span></div>
-<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoio médio</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≈ 40 u.m.</span><span style="font-size: 13px; color: #F2B035">Disposição a pagar</span></div>
+<div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoio médio</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≈ 40 u.m.</span><span style="font-size: 13px; color: #F2B035">Disposição a pagar</span></div>
 <div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Meta nos primeiros 3 dias</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">30–40%</span><span style="font-size: 13px; color: #F2B035">Força da comunidade</span></div>
 <div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Lista de espera → apoio</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 20%</span><span style="font-size: 13px; color: #F2B035">Taxa de conversão</span></div>
 <div style="background: #1F5A3D; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; color: #D5E6DA">Apoios com código de parceiro</span><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 32px; font-weight: 700">≥ 25%</span><span style="font-size: 13px; color: #F2B035">Peso dos ginásios e da UA</span></div>
@@ -409,11 +420,12 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Percentagem da meta que queremos ter em cada momento. Arranque forte, meio mais lento e um pico na última semana, como nas campanhas que analisámos.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41"><b>Alerta:</b> abaixo de 30% às 72 h ou de 58% no fim da semana 2, ativamos o plano B (ver Gestão).</p>
 </div>
-<div style="flex: 2 1 480px; min-width: 0">
+<p class="nr-only-mobile" style="display: none; margin: 0; font-size: 14px; color: #4A5C51">Desliza o gráfico para o lado para o ver completo →</p>
+<div class="nr-chart" style="flex: 2 1 480px; min-width: 0">
 <svg role="img" aria-label="Plano de angariação acumulada: 30% da meta às 72 horas, 45% no fim da semana 1, 58% na semana 2, 70% na semana 3 e 100% na semana 4" viewBox="0 0 620 300" style="width: 100%; height: auto; display: block">
 <line x1="40" y1="260" x2="600" y2="260" stroke="#9DB8A6" stroke-width="2"></line>
 <line x1="40" y1="60" x2="600" y2="60" stroke="#16462F" stroke-width="2" stroke-dasharray="6 6"></line>
-<text x="44" y="50" font-family="Inter, Arial" font-size="14" fill="#16462F" font-weight="700">Meta 8 000 u.m.</text>
+<text x="44" y="50" font-family="Inter, Arial" font-size="14" fill="#16462F" font-weight="700">Meta 8 000 u.m.</text>
 <polyline points="40,260 98,200 175,170 310,144 445,120 580,60" fill="none" stroke="#2E7D57" stroke-width="4" stroke-linejoin="round"></polyline>
 <circle cx="98" cy="200" r="7" fill="#F2B035"></circle><text x="108" y="222" font-family="Inter, Arial" font-size="14" fill="#17251D">72 h · 30%</text>
 <circle cx="175" cy="170" r="6" fill="#2E7D57"></circle><text x="175" y="160" text-anchor="middle" font-family="Inter, Arial" font-size="14" fill="#17251D">45%</text>
@@ -453,7 +465,7 @@ html{scroll-behavior:smooth}
 <h3 style="margin: 0; font-size: 20px; color: #16462F">Regras de alerta</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #C2410C">Abaixo de 30% às 72 h:</b> contacto direto a toda a lista de espera e degustações extra no campus.</p>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #C2410C">Abaixo de 58% na semana 2:</b> reforço de anúncios e pedido aos parceiros para divulgarem.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #16462F">100% atingido:</b> anunciar no mesmo dia a meta estendida de 125% (10 000 u.m.).</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3B4A41"><b style="color: #16462F">100% atingido:</b> anunciar no mesmo dia a meta estendida de 125% (10 000 u.m.).</p>
 </div>
 </div>
 <p style="margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: #16462F">Parceiros envolvidos</p>
@@ -579,13 +591,13 @@ class Component extends DCLogic {
   }
   renderVals() {
     var base = [
-      { id: 'rotina', nome: 'Apoiante da Rotina', valor: '5 u.m.', num: 5, recompensa: 'Agradecimento no mural digital e e-book “Guia Prático de Organização Nutricional Semanal”.', limite: 'Sem limite', segmento: 'Amigos, família, comunidade UA', badge: '' },
-      { id: 'trial', nome: 'Pack Experimentação', valor: '17 u.m.', num: 17, recompensa: '2 refeições personalizadas, entrega gratuita em Aveiro e código de convite “Traz um Amigo”.', limite: 'Sem limite', segmento: 'Todos', badge: 'Porta de entrada' },
-      { id: 'estudante', nome: 'Pack Estudante (Semana Leve)', valor: '35 u.m.', num: 35, recompensa: '5 almoços equilibrados (segunda a sexta) com entrega no campus ou residência e 15% de desconto na 1.ª subscrição mensal.', limite: 'Sem limite', segmento: 'Estudantes da UA', badge: '' },
-      { id: 'performance', nome: 'Pack Performance & Ginásio', valor: '54 u.m.', num: 54, recompensa: '7 refeições ajustadas a macros (hiperproteico ou definição), entrega no ginásio parceiro e shaker ou saco térmico NutriRoute.', limite: 'Sem limite', segmento: 'Desportistas', badge: '' },
-      { id: 'rotina-completa', nome: 'Pack Rotina Semanal Completa', valor: '72 u.m.', num: 72, recompensa: '10 refeições (almoço e jantar), validação inicial do plano com nutricionista parceiro e estatuto Membro Fundador.', limite: 'Sem limite', segmento: 'Jovens profissionais e teletrabalho', badge: 'Membro Fundador' },
-      { id: 'dupla', nome: 'Pack Dupla / Casal', valor: '130 u.m.', num: 130, recompensa: '20 refeições (10 por pessoa, perfis independentes) e entrega flexível em dois horários ou locais.', limite: 'Sem limite', segmento: 'Casais e colegas de casa', badge: '' },
-      { id: 'empresa', nome: 'Pack Empresa / Equipa Saudável', valor: '275 u.m.', num: 275, recompensa: '35 refeições para a equipa, workshop sobre alimentação e produtividade e selo “Empresa Parceira Fundadora” no site.', limite: 'Sem limite', segmento: 'Empresas em Aveiro (B2B2C)', badge: '' }
+      { id: 'rotina', nome: 'Apoiante da Rotina', valor: '5 u.m.', num: 5, recompensa: 'Agradecimento no mural digital e e-book “Guia Prático de Organização Nutricional Semanal”.', limite: 'Sem limite', segmento: 'Amigos, família, comunidade UA', badge: '' },
+      { id: 'trial', nome: 'Pack Experimentação', valor: '17 u.m.', num: 17, recompensa: '2 refeições personalizadas, entrega gratuita em Aveiro e código de convite “Traz um Amigo”.', limite: 'Sem limite', segmento: 'Todos', badge: 'Porta de entrada' },
+      { id: 'estudante', nome: 'Pack Estudante (Semana Leve)', valor: '35 u.m.', num: 35, recompensa: '5 almoços equilibrados (segunda a sexta) com entrega no campus ou residência e 15% de desconto na 1.ª subscrição mensal.', limite: 'Sem limite', segmento: 'Estudantes da UA', badge: '' },
+      { id: 'performance', nome: 'Pack Performance & Ginásio', valor: '54 u.m.', num: 54, recompensa: '7 refeições ajustadas a macros (hiperproteico ou definição), entrega no ginásio parceiro e shaker ou saco térmico NutriRoute.', limite: 'Sem limite', segmento: 'Desportistas', badge: '' },
+      { id: 'rotina-completa', nome: 'Pack Rotina Semanal Completa', valor: '72 u.m.', num: 72, recompensa: '10 refeições (almoço e jantar), validação inicial do plano com nutricionista parceiro e estatuto Membro Fundador.', limite: 'Sem limite', segmento: 'Jovens profissionais e teletrabalho', badge: 'Membro Fundador' },
+      { id: 'dupla', nome: 'Pack Dupla / Casal', valor: '130 u.m.', num: 130, recompensa: '20 refeições (10 por pessoa, perfis independentes) e entrega flexível em dois horários ou locais.', limite: 'Sem limite', segmento: 'Casais e colegas de casa', badge: '' },
+      { id: 'empresa', nome: 'Pack Empresa / Equipa Saudável', valor: '275 u.m.', num: 275, recompensa: '35 refeições para a equipa, workshop sobre alimentação e produtividade e selo “Empresa Parceira Fundadora” no site.', limite: 'Sem limite', segmento: 'Empresas em Aveiro (B2B2C)', badge: '' }
     ];
     var picked = this.state.picked;
     var self = this;
