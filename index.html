@@ -200,7 +200,9 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3B4A41">Entra na lista de espera: és avisado no dia do lançamento e garantes as primeiras vagas de entrega se apoiares nas primeiras 48 h.</p>
 <label for="email-lista" style="font-size: 14px; font-weight: 600">E-mail</label>
 <input id="email-lista" type="email" placeholder="nome@exemplo.pt" style="min-height: 48px; border: 1px solid #9DB8A6; border-radius: 10px; padding: 0 14px; font-size: 16px; font-family: Inter, system-ui, sans-serif">
-<button type="button" style="min-height: 48px; border: none; border-radius: 999px; background: #16462F; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; font-family: Inter, system-ui, sans-serif">Entrar na lista de espera</button>
+<button type="button" onClick="{{entrarLista}}" style="min-height: 48px; border: none; border-radius: 999px; background: #16462F; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; font-family: Inter, system-ui, sans-serif">Entrar na lista de espera</button>
+<sc-if value="{{listaOk}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; font-size: 15px; line-height: 1.5; color: #16462F; background: #E3ECE6; border-radius: 10px; padding: 10px 14px"><b>Obrigado!</b> Ficaste na lista de espera. Avisamos-te no dia do lançamento. <span style="color: #4A5C51">(Demonstração: o e-mail não é guardado.)</span></p></sc-if>
+<sc-if value="{{listaErro}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 0; font-size: 15px; color: #B8471F">Escreve um e-mail válido, por exemplo nome@exemplo.pt.</p></sc-if>
 <span style="font-size: 13px; color: #4A5C51">[N.º] inscritos · meta: 1 000 até 28 de fevereiro de 2027</span>
 </div>
 </div>
@@ -362,8 +364,8 @@ html{scroll-behavior:smooth}
 </div>
 <sc-if value="{{hasSelection}}" hint-placeholder-val="{{false}}">
 <div style="margin-top: 28px; background: #16462F; color: #FFFFFF; border-radius: 16px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<span style="font-size: 17px">Escolheste <strong>{{selectedName}}</strong> por <strong>{{selectedValue}}</strong>.</span>
-<a href="[LINK DA CAMPANHA NA PPL]" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 999px">Continuar na PPL</a>
+<span style="font-size: 17px">Escolheste <strong>{{selectedName}}</strong> por <strong>{{selectedValue}}</strong></span>
+<a href="https://ppl.pt" target="_blank" rel="noopener" style="background: #F2B035; color: #16251C; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 999px">Continuar na PPL</a>
 </div>
 </sc-if>
 </section>
@@ -738,7 +740,7 @@ html{scroll-behavior:smooth}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { picked: null, modo: 'atual' };
+    this.state = { picked: null, modo: 'atual', lista: '' };
   }
   renderVals() {
     var base = [
@@ -828,6 +830,9 @@ class Component extends DCLogic {
       atualPressed: ex ? 'false' : 'true', exemploPressed: ex ? 'true' : 'false',
       atualBg: ex ? '#FFFFFF' : '#16462F', atualColor: ex ? '#16462F' : '#FFFFFF',
       exemploBg: ex ? '#16462F' : '#FFFFFF', exemploColor: ex ? '#FFFFFF' : '#16462F',
+      listaOk: this.state.lista === 'ok',
+      listaErro: this.state.lista === 'erro',
+      entrarLista: function () { var el = document.getElementById('email-lista'); var v = el ? el.value.trim() : ''; self.setState({ lista: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? 'ok' : 'erro' }); },
       verAtual: function () { self.setState({ modo: 'atual' }); },
       verExemplo: function () { self.setState({ modo: 'exemplo' }); }
     };
